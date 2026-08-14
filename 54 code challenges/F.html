@@ -1,0 +1,225 @@
+<!--Advanced DOM Manipulation-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Advanced DOM Manipulation</title>
+	<style>
+		body { font-family: Arial, sans-serif; padding:16px; }
+		.box { border:1px solid #ddd; padding:12px; margin-bottom:14px; border-radius:6px }
+		.todo-item { display:flex; gap:8px; align-items:center; }
+		.selected { background:#f0f8ff }
+		.dark { background:#222; color:#eee }
+		.card { border:1px solid #ccc; padding:8px; border-radius:6px }
+		.error { border-color: #d9534f !important }
+		.faq-answer { display:none; margin-top:6px }
+		.carousel img { width:300px; height:180px; object-fit:cover }
+	</style>
+</head>
+<body>
+	<h1>Advanced DOM Manipulation</h1>
+
+	<div class="box" id="todoBox">
+		<h2>41. To‑Do (add / edit / delete)</h2>
+		<input id="todoText" placeholder="New to-do" />
+		<button id="addTodo">Add</button>
+		<ul id="todoList"></ul>
+	</div>
+
+	<div class="box">
+		<h2>42. Live character counter</h2>
+		<textarea id="liveArea" rows="3" cols="40" placeholder="Type..."></textarea>
+		<div id="charCount">0 characters</div>
+	</div>
+
+	<div class="box">
+		<h2>43. Selectable list (highlight one)</h2>
+		<ul id="selectList">
+			<li>Option A</li>
+			<li>Option B</li>
+			<li>Option C</li>
+		</ul>
+	</div>
+
+	<div class="box">
+		<h2>Dropdown</h2>
+		<div>
+			<button id="dropTitle">Toggle dropdown ▾</button>
+			<div id="dropContent" style="display:none; padding:8px; border:1px solid #eee; margin-top:6px">Dropdown content here</div>
+		</div>
+	</div>
+
+	<div class="box">
+		<h2>45. Dark / Light mode</h2>
+		<button id="modeToggle">Toggle Dark Mode</button>
+	</div>
+
+	<div class="box">
+		<h2>46. Dynamic table from data</h2>
+		<div id="tableArea"></div>
+	</div>
+
+	<div class="box">
+		<h2>47. Product list → show details</h2>
+		<div style="display:flex; gap:12px">
+			<ul id="productList" style="width:200px"></ul>
+			<div id="productDetail" class="card" style="flex:1">Select a product</div>
+		</div>
+	</div>
+
+	<div class="box">
+		<h2>48. Image carousel</h2>
+		<div class="carousel">
+			<button id="prev">◀</button>
+			<img id="slide" src="image.webp" alt="slide" />
+			<button id="next">▶</button>
+		</div>
+	</div>
+
+	<div class="box">
+		<h2>49. Simple form validation</h2>
+		<form id="sampleForm">
+			<input id="vName" placeholder="Name" />
+			<input id="vEmail" placeholder="Email" />
+			<button type="submit">Submit</button>
+		</form>
+		<div id="formMessage"></div>
+	</div>
+
+	<div class="box">
+		<h2>50. FAQ accordion</h2>
+		<div>
+			<div class="faq">
+				<div class="faq-q">Q1: What is this?</div>
+				<div class="faq-answer">A1: A demo accordion answer.</div>
+			</div>
+			<div class="faq">
+				<div class="faq-q">Q2: How does it work?</div>
+				<div class="faq-answer">A2: Click the question to toggle.</div>
+			</div>
+		</div>
+	</div>
+
+	<script>
+		// 41. To-do with edit & delete
+		const todoText = document.getElementById('todoText');
+		const addTodo = document.getElementById('addTodo');
+		const todoList = document.getElementById('todoList');
+		addTodo.addEventListener('click', () => {
+			const text = todoText.value.trim();
+			if (!text) return;
+			const li = document.createElement('li');
+			li.className = 'todo-item';
+			const span = document.createElement('span');
+			span.textContent = text;
+			const edit = document.createElement('button'); edit.textContent = 'Edit';
+			const del = document.createElement('button'); del.textContent = 'Delete';
+			li.append(span, edit, del);
+			todoList.appendChild(li);
+			todoText.value = '';
+
+			edit.addEventListener('click', () => {
+				const newText = prompt('Edit item', span.textContent);
+				if (newText !== null) span.textContent = newText;
+			});
+
+			del.addEventListener('click', () => li.remove());
+		});
+
+		// 42. Live char counter
+		const liveArea = document.getElementById('liveArea');
+		const charCount = document.getElementById('charCount');
+		liveArea.addEventListener('input', () => {
+			charCount.textContent = liveArea.value.length + ' characters';
+		});
+
+		// 43. highlight selected <li>
+		const selectList = document.getElementById('selectList');
+		selectList.addEventListener('click', (e) => {
+			if (e.target.tagName !== 'LI') return;
+			Array.from(selectList.children).forEach(li => li.classList.remove('selected'));
+			e.target.classList.add('selected');
+		});
+
+		// Dropdown
+		const dropTitle = document.getElementById('dropTitle');
+		const dropContent = document.getElementById('dropContent');
+		dropTitle.addEventListener('click', () => {
+			dropContent.style.display = dropContent.style.display === 'none' ? 'block' : 'none';
+		});
+
+		// 45. dark/light mode
+		const modeToggle = document.getElementById('modeToggle');
+		modeToggle.addEventListener('click', () => {
+			document.body.classList.toggle('dark');
+		});
+
+		// 46. dynamic table from data
+		const tableArea = document.getElementById('tableArea');
+		const data = [ {name:'Alice',age:30}, 
+        {name:'Bob',age:24}, 
+        {name:'Cara',age:28} ];
+		const table = document.createElement('table');
+		table.border = 1;
+		const thead = document.createElement('thead');
+		const headerRow = document.createElement('tr');
+		Object.keys(data[0]).forEach(key => { const th = document.createElement('th'); th.textContent = key; headerRow.appendChild(th); });
+		thead.appendChild(headerRow);
+		const tbody = document.createElement('tbody');
+		data.forEach(row => {
+			const tr = document.createElement('tr');
+			Object.values(row).forEach(v => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
+			tbody.appendChild(tr);
+		});
+		table.appendChild(thead); table.appendChild(tbody); tableArea.appendChild(table);
+
+		// 47. product list with details
+		const products = [ {id:1,title:'Shoe',price:49,desc:'Comfortable shoe'}, {id:2,title:'Hat',price:19,desc:'Stylish hat'} ];
+		const productList = document.getElementById('productList');
+		const productDetail = document.getElementById('productDetail');
+		products.forEach(p => {
+			const li = document.createElement('li'); li.textContent = p.title; li.style.cursor='pointer';
+			li.addEventListener('click', () => {
+				productDetail.innerHTML = `<h3>${p.title}</h3><p>${p.desc}</p><strong>$${p.price}</strong>`;
+			});
+			productList.appendChild(li);
+		});
+
+		// 48. simple image slider
+		const slides = [
+            'image.webp',
+			'image1.webp',
+			'image2.webp',
+			'image3.webp'
+		];
+		let current = 0;
+		const slideImg = document.getElementById('slide');
+		document.getElementById('next').addEventListener('click', () => { current = (current+1)%slides.length; slideImg.src = slides[current]; });
+		document.getElementById('prev').addEventListener('click', () => { current = (current-1+slides.length)%slides.length; slideImg.src = slides[current]; });
+
+		// 49. form validation
+		const sampleForm = document.getElementById('sampleForm');
+		const vName = document.getElementById('vName');
+		const vEmail = document.getElementById('vEmail');
+		const formMessage = document.getElementById('formMessage');
+		sampleForm.addEventListener('submit', (e) => {
+			e.preventDefault();
+			[vName,vEmail].forEach(i => i.classList.remove('error'));
+			let ok = true;
+			if (!vName.value.trim()) { vName.classList.add('error'); ok = false; }
+			if (!vEmail.value.trim()) { vEmail.classList.add('error'); ok = false; }
+			formMessage.textContent = ok ? 'Form looks good!' : 'Please fill required fields.';
+		});
+
+		// 50. FAQ accordion
+		document.querySelectorAll('.faq-q').forEach(q => {
+			q.style.cursor='pointer';
+			q.addEventListener('click', () => {
+				const a = q.nextElementSibling;
+				a.style.display = a.style.display === 'block' ? 'none' : 'block';
+			});
+		});
+	</script>
+</body>
+</html>

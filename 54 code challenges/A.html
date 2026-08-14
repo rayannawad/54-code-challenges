@@ -1,0 +1,95 @@
+<!--//DOM Selectors Questions :-->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Selectors Example</title>
+</head>
+
+<body>
+    <h1 id="main-heading">Hello, DOM Selectors!</h1>
+    <p>First paragraph text.</p>
+    <p>Second paragraph text.</p>
+    <p>Third paragraph text.</p>
+
+    <script>
+        ////1. select the <h1> element on the page and log its text in the console using 3 defferent selectors(getElementById, querySelector, getElementByTagName).
+        //getElementById
+        const headingById = document.getElementById('main-heading');
+        console.log('getElementById:', headingById.textContent);
+
+        //querySelector
+        const headingByQuery = document.querySelector('h1');
+        console.log('querySelector:', headingByQuery.textContent);
+
+        //getElementsByTagName
+        const headingsByTag = document.getElementsByTagName('h1');
+        console.log('getElementsByTagName:', headingsByTag[0].textContent);
+
+        //2. select all <p> elements and change the text of the second paragraph only
+        const paragraphs = document.querySelectorAll('p');
+        if (paragraphs.length >= 2) {
+            paragraphs[1].textContent = 'This is the updated second paragraph.';
+        }
+
+        //3. select all elements with class "item" and change their color to blue
+        const items = document.querySelectorAll('.item');
+        items.forEach(item => {
+            item.style.color = 'blue';
+        });
+
+        //4. select the input field with id "usrename" and print its current value in the console
+        const usernameInput = document.getElementById('usrename');
+        if (usernameInput) {
+            console.log('Input value:', usernameInput.value);
+        }
+
+        //5. select all buttons on the page and add a red border to each one
+        const buttons = document.querySelectorAll('button');
+        buttons.forEach(button => {
+            button.style.border = '2px solid red';
+        });
+
+        //6. select the first <li> inside a <ul> using querySelector + CSS selector
+        const firstListItem = document.querySelector('ul li');
+        if (firstListItem) {
+            firstListItem.style.fontWeight = 'bold';
+            console.log('First li text:', firstListItem.textContent);
+        }
+
+        //7. select an element using an attribute selector, e.g. data-id = "5"
+        const attributeElement = document.querySelector('[data-id="5"]');
+        if (attributeElement) {
+            attributeElement.style.backgroundColor = '#eef';
+            console.log('Attribute selector text:', attributeElement.textContent);
+        }
+
+        //8. select an element and check its tag name using .tagName
+        const checkElement = document.querySelector('#tag-check');
+        if (checkElement) {
+            console.log('Tag name:', checkElement.tagName);
+        }
+    </script>
+
+    <div class="item">Item 1</div>
+    <div class="item">Item 2</div>
+    <div class="item">Item 3</div><br>
+    <input id="usrename" value="SampleUser" />
+    <br><br>
+    <button type="button">Button 1</button>
+    <button type="button">Button 2</button>
+    <button type="button">Button 3</button>
+    <br>
+    <ul>
+        <li>First list item</li>
+        <li>Second list item</li>
+        <li>Third list item</li>
+    </ul>
+    <div data-id="5">Attribute selected element</div>
+    <span id="tag-check">Tag name check</span>
+</body>
+
+</html>

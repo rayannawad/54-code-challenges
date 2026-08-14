@@ -1,0 +1,91 @@
+<!--changing Text, HTML & Styles-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DOM Challenge B</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    .active {
+      border: 2px solid green;
+      background-color: #e6ffe6;
+      padding: 10px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    button {
+      padding: 8px 14px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h2 id="heading">Original heading</h2>
+
+  <div id="message">Original div content</div>
+
+  <button id="colorButton">Button with dynamic background</button>
+
+  <p>Paragraph one.</p>
+  <p>Paragraph two.</p>
+  <p>Paragraph three.</p>
+
+  <div id="activeElement">This element will gain the <code>active</code> class.</div>
+
+  <button id="toggleButton">Toggle active class</button>
+
+  <div id="hideMe">I will be hidden when the page loads.</div>
+  <br><br>
+  <img id="photo" alt="Dynamic image" />
+
+  <script>
+    window.addEventListener('load', function () {
+      // 9. change the text of a heading (<h2>) to "welcome to DOM!."
+      const heading = document.getElementById('heading');
+      heading.textContent = 'welcome to DOM!';
+
+      // 10. replace the HTML content of a <div> with a <strong>Hello</strong>.
+      const messageDiv = document.getElementById('message');
+      messageDiv.innerHTML = '<strong>Hello</strong>';
+
+      // 11. change the background color of a button when the page loads.
+      const colorButton = document.getElementById('colorButton');
+      colorButton.style.backgroundColor = '#ffcc00';
+
+      // 12. change the font size of all <p> elements to 20px.
+      const paragraphs = document.querySelectorAll('p');
+      paragraphs.forEach(function (p) {
+        p.style.fontSize = '20px';
+      });
+
+      // 13. add a new CSS class "active" to an element using .classList.add().
+      const activeElement = document.getElementById('activeElement');
+      activeElement.classList.add('active');
+
+      // 15. change the style of an element to hide it (display: none).
+      const hideElement = document.getElementById('hideMe');
+      hideElement.style.display = 'none';
+
+      // 16. set an element attribute dynamically, such as img.src = "photo.jpg".
+      const photo = document.getElementById('photo');
+      photo.src = 'photo.jfif';
+    });
+
+    // 14. Toggle a class on an element when a function is called.
+    document.getElementById('toggleButton').addEventListener('click', function () {
+      const activeElement = document.getElementById('activeElement');
+      activeElement.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>

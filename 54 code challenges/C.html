@@ -1,0 +1,173 @@
+<!--Event Listeners-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DOM Event Listener Examples</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    .color-box {
+      width: 200px;
+      height: 80px;
+      background-color: lightblue;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      cursor: pointer;
+    }
+
+    .image-box {
+      width: 200px;
+      transition: transform 0.2s ease;
+      display: inline-block;
+    }
+
+    .image-box img {
+      width: 100%;
+      display: block;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    li {
+      cursor: pointer;
+      padding: 6px;
+      margin-bottom: 4px;
+      transition: background-color 0.2s ease;
+    }
+  </style>
+</head>
+<body>
+  <h1>Event Listener Examples</h1>
+
+  <button id="alertButton">Click me for alert</button>
+
+  <div id="colorDiv" class="color-box">Click me to change color</div>
+
+  <div id="imageBox" class="image-box">
+    <img id="hoverImage" src="Hover.webp" alt="Hover image" />
+  </div>
+   <br><br>  
+  <div>
+    <label for="textInput">Type here:</label>
+    <input id="textInput" type="text" placeholder="Type and watch console" />
+  </div>
+
+  <form id="sampleForm" style="margin-top: 20px;">
+    <label for="nameInput">Name:</label>
+    <input id="nameInput" type="text" placeholder="Enter name" required />
+    <button type="submit">Submit</button>
+  </form>
+
+  <ul id="itemList">
+    <li>Item 1</li>
+    <li>Item 2</li>
+    <li>Item 3</li>
+  </ul>
+
+  <button id="disableButton">Click once to disable me</button>
+
+  <p id="dblClickParagraph" style="margin-top: 20px;">Double-click this paragraph to make it bold.</p>
+
+  <div id="clickLogger" style="margin-top: 20px; padding: 10px; border: 1px solid #ccc;">
+    <strong>Click logger:</strong>
+    <button class="log-target">Logger Button 1</button>
+    <button class="log-target">Logger Button 2</button>
+    <span class="log-target" style="margin-left: 10px;">Click here too</span>
+  </div>
+
+  <div style="margin-top: 20px;">
+    <label for="enterInput">Press Enter here:</label>
+    <input id="enterInput" type="text" placeholder="Press Enter to trigger a function" />
+  </div>
+
+  <script>
+    // 17. Add a click event listener to a button that shows an alert "Button Clicked!".
+    const alertButton = document.getElementById('alertButton');
+    alertButton.addEventListener('click', function () {
+      alert('Button Clicked!');
+    });
+
+    // 18. add a click event that changes the color of a <div> when clicked.
+    const colorDiv = document.getElementById('colorDiv');
+    colorDiv.addEventListener('click', function () {
+      colorDiv.style.backgroundColor = colorDiv.style.backgroundColor === 'lightblue' ? '#f4a261' : 'lightblue';
+    });
+
+    // 19. add a mouseover event that enlarges an image and mouseout to return it to normal.
+    const imageBox = document.getElementById('imageBox');
+    imageBox.addEventListener('mouseover', function () {
+      imageBox.style.transform = 'scale(1.1)';
+    });
+    imageBox.addEventListener('mouseout', function () {
+      imageBox.style.transform = 'scale(1)';
+    });
+
+    // 20. add a keyup event to an input field that prints the typed text to the console.
+    const textInput = document.getElementById('textInput');
+    textInput.addEventListener('keyup', function (event) {
+      console.log('Typed text:', event.target.value);
+    });
+
+    // 21. add a submit event to a form that prevents page reload using event.preventDefault().
+    const sampleForm = document.getElementById('sampleForm');
+    sampleForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      console.log('Form submitted:', document.getElementById('nameInput').value);
+    });
+
+    // 22. when you click an <li>, change only that <li>'s background color.
+    const listItems = document.querySelectorAll('#itemList li');
+    listItems.forEach(function (item) {
+      item.addEventListener('click', function () {
+        listItems.forEach(function (li) {
+          li.style.backgroundColor = '';
+        });
+        item.style.backgroundColor = '#cfe2ff';
+      });
+    });
+
+    // 23. add an event listener to a button that disables itself after first click.
+    const disableButton = document.getElementById('disableButton');
+    disableButton.addEventListener('click', function () {
+      disableButton.disabled = true;
+      disableButton.textContent = 'Disabled';
+    });
+
+    // 24. create a double-click event on a paragraph that makes the text bold.
+    const dblClickParagraph = document.getElementById('dblClickParagraph');
+    dblClickParagraph.addEventListener('dblclick', function () {
+      dblClickParagraph.style.fontWeight = 'bold';
+    });
+
+    // 25. add an event listener that logs which element was clicked using event.target.
+    const clickLogger = document.getElementById('clickLogger');
+    clickLogger.addEventListener('click', function (event) {
+      console.log('Clicked element:', event.target.tagName, '-', event.target.textContent.trim());
+    });
+
+    // 26. detect when the user presses the enter key and trigger a function.
+    const enterInput = document.getElementById('enterInput');
+    enterInput.addEventListener('keyup', function (event) {
+      if (event.key === 'Enter') {
+        handleEnterPress(event.target.value);
+      }
+    });
+
+    function handleEnterPress(value) {
+      console.log('Enter pressed, input value:', value);
+      alert('Enter key detected: ' + value);
+    }
+  </script>
+</body>
+</html>
+

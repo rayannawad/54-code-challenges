@@ -1,0 +1,152 @@
+<!--DOM Traversing Questions-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DOM Traversing Examples</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    .box {
+      border: 1px solid #ccc;
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+
+    .nav-list {
+      display: flex;
+      gap: 10px;
+      list-style: none;
+      padding: 0;
+    }
+
+    .nav-list li {
+      padding: 10px;
+      border: 1px solid #888;
+      cursor: pointer;
+    }
+
+    .nested {
+      border: 1px dashed #aaa;
+      padding: 10px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>DOM Traversing Examples</h1>
+
+  <div class="box">
+    <button id="parentButton">Find my parent</button>
+  </div>
+
+  <div class="box">
+    <h2>List children</h2>
+    <ul id="childList">
+      <li>Child A</li>
+      <li>Child B</li>
+      <li>Child C</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h2>Sibling navigation</h2>
+    <div id="siblingContainer">
+      <button class="sibling-button">First</button>
+      <button class="sibling-button">Second</button>
+      <button class="sibling-button">Third</button>
+    </div>
+    <p id="siblingResult" style="margin-top: 10px;"></p>
+  </div>
+
+  <div class="box">
+    <p id="prevPara">This paragraph has a previous sibling above it.</p>
+    <p>Previous sibling content.</p>
+  </div>
+
+  <div class="box" id="parentChildContainer">
+    <h2>Parent and children event</h2>
+    <div id="parentItem" class="nested">
+      Parent element
+      <div class="nested">Child 1</div>
+      <div class="nested">Child 2</div>
+      <div class="nested">Child 3</div>
+    </div>
+    <p id="parentChildResult" style="margin-top: 10px;"></p>
+  </div>
+
+  <div class="box">
+    <h2>Walk from child to document.body</h2>
+    <div id="rootNavigator" class="nested">
+      Level 1
+      <div class="nested">
+        Level 2
+        <button id="startChild">Start here</button>
+      </div>
+    </div>
+    <p id="rootResult" style="margin-top: 10px;"></p>
+  </div>
+
+  <script>
+    // 27. log the parent element of a <button> using .parentElement.
+    const parentButton = document.getElementById('parentButton');
+    parentButton.addEventListener('click', function () {
+      console.log('Parent element:', parentButton.parentElement);
+      alert('Parent element tag: ' + parentButton.parentElement.tagName);
+    });
+
+    // 28. log all children of a <ul> using .children.
+    const childList = document.getElementById('childList');
+    console.log('List children:', childList.children);
+
+    // 29. get the next sibling of a clicked element using .nextElementSibling.
+    const siblingButtons = document.querySelectorAll('.sibling-button');
+    const siblingResult = document.getElementById('siblingResult');
+    siblingButtons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        const next = button.nextElementSibling;
+        siblingResult.textContent = next
+          ? 'Next sibling: ' + next.textContent
+          : 'No next sibling';
+      });
+    });
+
+    // 30. get the previous sibling of a paragraph using .previousElementSibling.
+    const prevPara = document.getElementById('prevPara');
+    console.log('Previous sibling of paragraph:', prevPara.previousElementSibling);
+
+    // 31. inside an event listener, print the clicked item is parent and its children.
+    const parentItem = document.getElementById('parentItem');
+    const parentChildResult = document.getElementById('parentChildResult');
+    parentItem.addEventListener('click', function (event) {
+      const clickedElement = event.target;
+      const parent = clickedElement.parentElement;
+      parentChildResult.textContent =
+        'Clicked: ' + clickedElement.tagName + ' / Parent: ' + parent.tagName + ' / Children count: ' + parent.children.length;
+      console.log('Clicked item:', clickedElement);
+      console.log('Parent:', parent);
+      console.log('Parent children:', parent.children);
+    });
+
+    // 32. start from a child element and navigate back to the root (document.body).
+    const startChild = document.getElementById('startChild');
+    const rootResult = document.getElementById('rootResult');
+    startChild.addEventListener('click', function () {
+      let current = startChild;
+      const path = [];
+      while (current && current !== document.body) {
+        path.push(current.tagName);
+        current = current.parentElement;
+      }
+      path.push('BODY');
+      rootResult.textContent = 'Path to root: ' + path.join(' -> ');
+      console.log('Traversal path:', path);
+    });
+  </script>
+</body>
+</html>

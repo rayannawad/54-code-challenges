@@ -1,0 +1,195 @@
+<!--creating elements dynamically-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dynamic Element Creation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    .box {
+      margin-bottom: 20px;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    .card {
+      border: 1px solid #888;
+      border-radius: 8px;
+      max-width: 280px;
+      padding: 12px;
+      margin-top: 10px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .notification {
+      padding: 10px;
+      background: #e7f5ff;
+      border: 1px solid #7cc1ff;
+      border-radius: 6px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Dynamic Element Creation Examples</h1>
+
+  <div class="box">
+    <h2>33. Append a new list item</h2>
+    <ul id="todoList">
+      <li>Read the instructions</li>
+      <li>Open the console</li>
+    </ul>
+    <button id="addListItem">Add new list item</button>
+  </div>
+
+  <div class="box">
+    <h2>34. Create a button dynamically</h2>
+    <div id="buttonContainer"></div>
+  </div>
+
+  <div class="box">
+    <h2>35. Create a div with title + paragraph</h2>
+    <div id="contentContainer"></div>
+  </div>
+
+  <div class="box">
+    <h2>36. Insert input before another element</h2>
+    <div id="inputWrapper">
+      <p id="insertBeforeMe">Input will be added before me.</p>
+    </div>
+    <button id="createInput">Create input</button>
+  </div>
+
+  <div class="box">
+    <h2>37. Prepend an element to a container</h2>
+    <div id="prependContainer">
+      <p>Existing content inside the container.</p>
+    </div>
+    <button id="prependElement">Prepend element</button>
+  </div>
+
+  <div class="box">
+    <h2>38. Notification that disappears</h2>
+    <button id="showNotification">Show notification</button>
+    <div id="notificationArea"></div>
+  </div>
+
+  <div class="box">
+    <h2>39. Create a card component</h2>
+    <div id="cardArea"></div>
+  </div>
+
+  <div class="box">
+    <h2>40. Clone existing element</h2>
+    <div id="cloneSource" class="card">
+      <h3>Original card</h3>
+      <p>This card will be cloned and appended below.</p>
+    </div>
+    <button id="cloneButton">Clone card</button>
+    <div id="cloneTarget"></div>
+  </div>
+
+  <script>
+    // 33. create a new <li> element and append it to an existing <ul>.
+    const addListItem = document.getElementById('addListItem');
+    const todoList = document.getElementById('todoList');
+    addListItem.addEventListener('click', function () {
+      const newItem = document.createElement('li');
+      newItem.textContent = 'New list item added via JS';
+      todoList.appendChild(newItem);
+    });
+
+    // 34. create a new <button> dynamically and attach a click event to it.
+    const buttonContainer = document.getElementById('buttonContainer');
+    const dynamicButton = document.createElement('button');
+    dynamicButton.textContent = 'Dynamically created button';
+    dynamicButton.addEventListener('click', function () {
+      alert('Dynamic button clicked!');
+    });
+    buttonContainer.appendChild(dynamicButton);
+
+    // 35. create a new <div> containing a title and a paragraph using createElement().
+    const contentContainer = document.getElementById('contentContainer');
+    const contentDiv = document.createElement('div');
+    const contentTitle = document.createElement('h3');
+    contentTitle.textContent = 'Dynamic title';
+    const contentParagraph = document.createElement('p');
+    contentParagraph.textContent = 'This paragraph was added using createElement() and appendChild().';
+    contentDiv.appendChild(contentTitle);
+    contentDiv.appendChild(contentParagraph);
+    contentContainer.appendChild(contentDiv);
+
+    // 36. create a text input dynamically and insert it before another element.
+    const createInput = document.getElementById('createInput');
+    const insertBeforeMe = document.getElementById('insertBeforeMe');
+    createInput.addEventListener('click', function () {
+      const newInput = document.createElement('input');
+      newInput.type = 'text';
+      newInput.placeholder = 'Dynamically inserted input';
+      insertBeforeMe.parentElement.insertBefore(newInput, insertBeforeMe);
+    });
+
+    // 37. create an element and insert it at the beginning of a container using .prepend().
+    const prependElement = document.getElementById('prependElement');
+    const prependContainer = document.getElementById('prependContainer');
+    prependElement.addEventListener('click', function () {
+      const prependedParagraph = document.createElement('p');
+      prependedParagraph.textContent = 'This element was prepended to the container.';
+      prependContainer.prepend(prependedParagraph);
+    });
+
+    // 38. create a notification message that disappears automatically after 3 seconds.
+    const showNotification = document.getElementById('showNotification');
+    const notificationArea = document.getElementById('notificationArea');
+    showNotification.addEventListener('click', function () {
+      const notification = document.createElement('div');
+      notification.className = 'notification';
+      notification.textContent = 'This notification will disappear after 3 seconds.';
+      notificationArea.appendChild(notification);
+      setTimeout(function () {
+        notification.remove();
+      }, 3000);
+    });
+
+    // 39. create a card component using JS (image + title + text + button).
+    const cardArea = document.getElementById('cardArea');
+    const card = document.createElement('div');
+    card.className = 'card';
+    const cardImage = document.createElement('img');
+    cardImage.src = 'Card.webp';
+    cardImage.alt = 'Card image';
+    cardImage.style.width = '100%';
+    const cardTitle = document.createElement('h3');
+    cardTitle.textContent = 'Card Title';
+    const cardText = document.createElement('p');
+    cardText.textContent = 'This card was created dynamically using JavaScript.';
+    const cardButton = document.createElement('button');
+    cardButton.textContent = 'Card action';
+    cardButton.addEventListener('click', function () {
+      alert('Card button clicked!');
+    });
+    card.appendChild(cardImage);
+    card.appendChild(cardTitle);
+    card.appendChild(cardText);
+    card.appendChild(cardButton);
+    cardArea.appendChild(card);
+
+    // 40. clone an existing DOM element using .cloneNode(true) and append it elsewhere.
+    const cloneButton = document.getElementById('cloneButton');
+    const cloneSource = document.getElementById('cloneSource');
+    const cloneTarget = document.getElementById('cloneTarget');
+    cloneButton.addEventListener('click', function () {
+      const clonedCard = cloneSource.cloneNode(true);
+      clonedCard.id = '';
+      cloneTarget.appendChild(clonedCard);
+    });
+  </script>
+</body>
+</html>

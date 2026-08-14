@@ -1,0 +1,148 @@
+<!--Extra Practice-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>BONUS: Extra Practice</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 16px
+        }
+
+        .box {
+            border: 1px solid #ddd;
+            padding: 12px;
+            margin-bottom: 14px;
+            border-radius: 6px
+        }
+
+        .strike {
+            text-decoration: line-through;
+            color: #888
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px
+        }
+
+        .tab-btn {
+            padding: 8px 12px;
+            cursor: pointer;
+            border: 1px solid #ccc;
+            border-bottom: none
+        }
+
+        .tab-content {
+            border: 1px solid #ccc;
+            padding: 12px
+        }
+
+        #animBox {
+            width: 40px;
+            height: 40px;
+            background: #4caf50;
+            position: relative
+        }
+    </style>
+</head>
+
+<body>
+    <h1>BONUS Exercises</h1>
+
+    <div class="box">
+        <h2>51. Click counter</h2>
+        <button id="countBtn">Click me</button>
+        <div>Clicked: <span id="countDisplay">0</span> times</div>
+    </div>
+
+    <div class="box">
+        <h2>52. Shopping list (add, strike-through on click, delete)</h2>
+        <input id="shopInput" placeholder="Add item" />
+        <button id="shopAdd">Add</button>
+        <ul id="shopList"></ul>
+    </div>
+
+    <div class="box">
+        <h2>53. Animation with setInterval()</h2>
+        <div style="height:60px; border:1px dashed #ccc; padding:8px; position:relative">
+            <div id="animBox"></div>
+        </div>
+        <button id="startAnim">Start</button>
+        <button id="stopAnim">Stop</button>
+    </div>
+
+    <div class="box">
+        <h2>54. Tabs</h2>
+        <div class="tabs">
+            <div class="tab-btn" data-tab="1">Tab 1</div>
+            <div class="tab-btn" data-tab="2">Tab 2</div>
+            <div class="tab-btn" data-tab="3">Tab 3</div>
+        </div>
+        <div id="tabArea">
+            <div class="tab-content" data-tab="1">Content for tab 1</div>
+            <div class="tab-content" data-tab="2" style="display:none">Content for tab 2</div>
+            <div class="tab-content" data-tab="3" style="display:none">Content for tab 3</div>
+        </div>
+    </div>
+
+    <script>
+        // 51. Click counter
+        const countBtn = document.getElementById('countBtn');
+        const countDisplay = document.getElementById('countDisplay');
+        let clicks = 0;
+        countBtn.addEventListener('click', () => {
+            clicks += 1;
+            countDisplay.textContent = clicks;
+        });
+
+        // 52. Shopping list
+        const shopInput = document.getElementById('shopInput');
+        const shopAdd = document.getElementById('shopAdd');
+        const shopList = document.getElementById('shopList');
+        shopAdd.addEventListener('click', () => {
+            const text = shopInput.value.trim();
+            if (!text) return;
+            const li = document.createElement('li');
+            const span = document.createElement('span');
+            span.textContent = text;
+            span.style.cursor = 'pointer';
+            const del = document.createElement('button'); del.textContent = 'Delete';
+            del.style.marginLeft = '8px';
+            li.appendChild(span); li.appendChild(del);
+            shopList.appendChild(li);
+            shopInput.value = '';
+
+            span.addEventListener('click', () => span.classList.toggle('strike'));
+            del.addEventListener('click', () => li.remove());
+        });
+
+        // 53. Animation with setInterval
+        const animBox = document.getElementById('animBox');
+        let animId = null; let pos = 0; let dir = 1;
+        document.getElementById('startAnim').addEventListener('click', () => {
+            if (animId) return;
+            animId = setInterval(() => {
+                pos += 4 * dir;
+                if (pos > 260 || pos < 0) dir *= -1;
+                animBox.style.left = pos + 'px';
+            }, 20);
+        });
+        document.getElementById('stopAnim').addEventListener('click', () => {
+            clearInterval(animId); animId = null;
+        });
+
+        // 54. Tabs system
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tab = btn.dataset.tab;
+                document.querySelectorAll('#tabArea [data-tab]').forEach(c => c.style.display = c.dataset.tab === tab ? 'block' : 'none');
+            });
+        });
+    </script>
+</body>
+
+</html>
